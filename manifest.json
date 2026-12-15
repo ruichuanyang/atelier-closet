@@ -1,0 +1,25 @@
+{
+  "name": "ATELIER 衣橱",
+  "short_name": "ATELIER",
+  "description": "极简高级衣柜收纳 · 自动白底抠图与自由二级分类",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F5F5F3",
+  "theme_color": "#F5F5F3",
+  "icons": [
+    {
+      "src": "./static/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./static/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
