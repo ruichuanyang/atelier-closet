@@ -337,14 +337,14 @@
     </div>
   </div>
 
-  <!-- 5. 一键发布到 GitHub Pages 云端弹窗（方案 A） -->
+  <!-- 5. 一键同步到 GitHub 私有仓库 / 云端托管弹窗（方案 A） -->
   <div id="publishModal" class="modal-backdrop hidden" onclick="closePublishModal()">
     <div class="sheet-panel narrow" onclick="event.stopPropagation()">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
         <div>
-          <h3 class="sheet-title">同步发布到 GitHub 云端</h3>
-          <p class="sheet-subtitle">电脑关机也能随时在手机看全部库存</p>
+          <h3 class="sheet-title">同步到私有云端衣橱</h3>
+          <p class="sheet-subtitle">推送至私有仓库，搭配 Cloudflare Pages 随时看库存</p>
         </div>
         <button class="sheet-close" onclick="closePublishModal()" aria-label="关闭">
           <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -355,19 +355,33 @@
       <div class="sheet-body" style="display:flex;flex-direction:column;gap:14px;">
         <div class="publish-card">
           <div class="publish-meta-row">
-            <span>目标仓库</span>
+            <span>私有仓库</span>
             <strong id="pubRepoText">读取中…</strong>
           </div>
           <div class="publish-meta-row">
             <span>上次同步</span>
-            <strong id="pubLastTimeText">尚未发布</strong>
+            <strong id="pubLastTimeText">尚未同步</strong>
           </div>
           <a id="pubPagesLink" class="publish-link hidden" href="#" target="_blank" rel="noopener"></a>
+        </div>
+
+        <!-- 填写 Cloudflare Pages / 自定义云端网址 -->
+        <div>
+          <label class="field-label" for="pubUrlInput">云端访问网址（绑定 Cloudflare Pages 后填入一次即可）</label>
+          <div class="cat-add-row">
+            <input id="pubUrlInput" type="url" class="text-input" placeholder="如：https://atelier-closet.pages.dev/" />
+            <button class="cat-add-btn" onclick="saveCloudUrl()">保存</button>
+          </div>
         </div>
 
         <div id="pubQrWrap" class="qr-box hidden">
           <img id="pubQrImage" class="qr-img" src="" alt="云端只读 App 二维码" />
           <div style="font-size:11px;color:var(--ink-muted);">手机扫此码打开云端只读衣橱并「添加到主屏幕」，关机断网都能看</div>
+        </div>
+
+        <div id="pubPrivateTip" class="guide-steps hidden">
+          <div><strong>如何给私有仓库生成免费访问网址：</strong></div>
+          <div>打开 <strong>dash.cloudflare.com</strong> → Workers &amp; Pages → Create → Pages → 连接 GitHub 私有仓库 <strong>atelier-closet</strong> → 构建命令留空直接点部署，把生成的 <code>.pages.dev</code> 网址贴到上方即可。</div>
         </div>
 
         <div id="pubResultMsg" style="font-size:12px;color:var(--ink-secondary);text-align:center;" class="hidden"></div>
