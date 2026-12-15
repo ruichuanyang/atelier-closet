@@ -1033,47 +1033,21 @@ function closePublishModal() {
 }
 
 function renderPublishStatus(st) {
-  const repoLabel = st.repo_full_name
-    ? `${st.repo_full_name}${st.is_private ? '（私有）' : ''}`
-    : '未绑定（点击同步将自动创建私有仓库）';
-  document.getElementById('pubRepoText').textContent = repoLabel;
+  document.getElementById('pubRepoText').textContent = st.repo_full_name || 'ruichuanyang/atelier-closet';
   document.getElementById('pubLastTimeText').textContent = st.last_published_at || '尚未同步';
 
-  const urlInput = document.getElementById('pubUrlInput');
   const link = document.getElementById('pubPagesLink');
   const qrWrap = document.getElementById('pubQrWrap');
-  const tip = document.getElementById('pubPrivateTip');
-
-  if (urlInput && document.activeElement !== urlInput) {
-    urlInput.value = st.pages_url || '';
-  }
 
   if (st.pages_url) {
     link.textContent = st.pages_url;
     link.href = st.pages_url;
     link.classList.remove('hidden');
     qrWrap.classList.remove('hidden');
-    tip.classList.add('hidden');
     document.getElementById('pubQrImage').src = `./api/publish/qr.png?t=${Date.now()}`;
   } else {
     link.classList.add('hidden');
     qrWrap.classList.add('hidden');
-    tip.classList.remove('hidden');
-  }
-}
-
-async function saveCloudUrl() {
-  const val = document.getElementById('pubUrlInput').value.trim();
-  try {
-    const st = await api('./api/publish/config', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ pages_url: val })
-    });
-    renderPublishStatus(st);
-    showToast(val ? '云端网址已保存，可扫码打开' : '已清空云端网址');
-  } catch (err) {
-    showToast(err.message);
   }
 }
 
@@ -1083,13 +1057,13 @@ async function runCloudPublish() {
   btn.disabled = true;
   btn.textContent = '正在增量同步…';
   msg.classList.remove('hidden');
-  msg.textContent = '正在导出静态衣橱并推送至私有仓库，请稍候…';
+  msg.textContent = '正在导出静态衣橱并推送至 GitHub Pages，请稍候…';
 
   try {
     const res = await api('./api/publish/run', { method: 'POST' });
     renderPublishStatus(res);
-    msg.textContent = `同步完成：上传 ${res.uploaded_files} 个变更文件，跳过 ${res.skipped_files} 个未变更文件（Cloudflare Pages 约 15~30 秒自动生效）`;
-    showToast('已成功同步至私有云端');
+    msg.textContent = `同步完成：上传 ${res.uploaded_files} 个变更文件，跳过 ${res.skipped_files} 个未变更文件（约 20~60 秒生效）`;
+    showToast('已成功同步至 GitHub 云端');
   } catch (err) {
     msg.textContent = `发布失败：${err.message}`;
     showToast(err.message);
